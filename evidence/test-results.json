@@ -1,0 +1,139 @@
+{
+  "target": "http://127.0.0.1:38557/",
+  "run_at": "2026-12-04 01:08:22",
+  "results": [
+    {
+      "id": "TC-01",
+      "name": "Page structure: doctype, UTF-8, viewport, title, description, one h1, lang",
+      "covers": "NFR-03, NFR-08",
+      "result": "PASS",
+      "detail": "7 pages valid"
+    },
+    {
+      "id": "TC-02",
+      "name": "Translations complete: identical key sets, no empty values, every used key defined",
+      "covers": "FR-09, NFR-08",
+      "result": "PASS",
+      "detail": "139 keys × 3 languages; used keys 139; untranslated-identical: none"
+    },
+    {
+      "id": "TC-03",
+      "name": "No broken internal links or missing assets",
+      "covers": "NFR-02, DoD",
+      "result": "PASS",
+      "detail": "all internal references resolve"
+    },
+    {
+      "id": "TC-04",
+      "name": "No phone numbers, grades, placeholders or secrets in published files",
+      "covers": "NFR-04, NFR-05",
+      "result": "PASS",
+      "detail": "15 files scanned, clean"
+    },
+    {
+      "id": "TC-05",
+      "name": "Navigation: every menu link works from every page; current page marked",
+      "covers": "FR-01, NFR-02",
+      "result": "PASS",
+      "detail": "36 navigation paths OK"
+    },
+    {
+      "id": "TC-06",
+      "name": "Language switch on every page updates text, <html lang>, <title> and button state",
+      "covers": "FR-09, NFR-08",
+      "result": "PASS",
+      "detail": "7 pages × 3 languages OK"
+    },
+    {
+      "id": "TC-07",
+      "name": "Chosen language persists across navigation and reload",
+      "covers": "FR-09, US-02",
+      "result": "PASS",
+      "detail": "after link=ru, direct open=ru, reload=ru"
+    },
+    {
+      "id": "TC-08",
+      "name": "?lang= link opens the page directly in that language (shareable link)",
+      "covers": "FR-09",
+      "result": "PASS",
+      "detail": "lang=kk, h1='Болашақ жоспарлар'"
+    },
+    {
+      "id": "TC-09",
+      "name": "Responsive: no horizontal scrolling at 320, 375, 768, 1366, 1920 px (all pages, all languages)",
+      "covers": "NFR-01",
+      "result": "PASS",
+      "detail": "105 page/width/language combinations OK"
+    },
+    {
+      "id": "TC-10",
+      "name": "Mobile menu: hidden by default, opens with aria-expanded, closes with Escape, links work",
+      "covers": "NFR-01, NFR-03",
+      "result": "PASS",
+      "detail": "hidden=True, opened=True, Escape closes=True, link works=True"
+    },
+    {
+      "id": "TC-11",
+      "name": "Empty form: 3 translated error messages, aria-invalid, focus on first error; re-translated on switch",
+      "covers": "FR-07, NFR-03, NFR-05",
+      "result": "PASS",
+      "detail": "errors=3, focus=cf-name, ru email error='Введите корректный email, например: name@example.com.'"
+    },
+    {
+      "id": "TC-12",
+      "name": "Invalid email rejected; valid input builds an encoded mailto link; HTML is not injected",
+      "covers": "FR-07, NFR-05",
+      "result": "PASS",
+      "detail": "email error shown=True, mailto starts OK=mailto:dilnarauzakbayeva140@gmail.com?subject…, script nodes=0"
+    },
+    {
+      "id": "TC-13",
+      "name": "Keyboard: first Tab reaches the skip link, Enter moves focus to main content",
+      "covers": "NFR-03",
+      "result": "PASS",
+      "detail": "first focus=skip-link, after Enter=main"
+    },
+    {
+      "id": "TC-14",
+      "name": "Colour contrast of all text/background pairs ≥ 4.5:1 (WCAG AA)",
+      "covers": "NFR-03",
+      "result": "PASS",
+      "detail": "text/bg 14.79, muted/bg 9.31, muted/surface 8.2, accent/bg 8.23, accent/surface 7.25, on-accent/accent 8.83, error/bg-deep 10.93, success/bg-deep 12.81, text/surface 13.02"
+    },
+    {
+      "id": "TC-15",
+      "name": "No third-party requests, no cookies; each page < 200 KB and loads < 2 s locally",
+      "covers": "NFR-04, NFR-06",
+      "result": "PASS",
+      "detail": "external requests=0, cookies=0, heaviest page=44.8 KB, slowest load=85 ms"
+    },
+    {
+      "id": "TC-16",
+      "name": "Custom 404 page is translated and links back home",
+      "covers": "FR-10",
+      "result": "PASS",
+      "detail": "h1='Бет табылмады'"
+    },
+    {
+      "id": "TC-17",
+      "name": "Graceful failure: site works when browser storage is blocked",
+      "covers": "NFR-05",
+      "result": "PASS",
+      "detail": "lang after click=kk, JS errors=none"
+    },
+    {
+      "id": "TC-18",
+      "name": "Kazakh-specific letters render and document encoding is UTF-8",
+      "covers": "NFR-08",
+      "result": "PASS",
+      "detail": "characterSet=UTF-8, Kazakh letters present: ә ғ қ ң ө ұ ү і"
+    },
+    {
+      "id": "TC-19",
+      "name": "No JavaScript console errors on any page",
+      "covers": "NFR-07",
+      "result": "PASS",
+      "detail": "0 console errors"
+    }
+  ]
+}
