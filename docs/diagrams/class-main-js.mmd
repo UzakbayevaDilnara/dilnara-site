@@ -1,0 +1,39 @@
+%% Logical structure of main.js (functions grouped as modules)
+classDiagram
+    class I18nModule {
+        +SUPPORTED : kk, ru, en
+        +STORAGE_KEY : "site-lang"
+        -currentLang : string
+        +detectLang() string
+        +t(key) string
+        +applyLang(lang, persist)
+        -updateInternalLinks(lang)
+        -readStoredLang() string
+        -storeLang(lang)
+    }
+    class NavigationModule {
+        +initNav()
+        -setOpen(open)
+    }
+    class ContactModule {
+        -formState : object
+        +initForm()
+        +validate(values) errors
+        +buildMailto(values) string
+        -showFieldErrors(form, errors)
+        -renderStatus()
+        +refreshFormMessages()
+    }
+    class EmailModule {
+        +initEmail()
+    }
+    class Dictionary {
+        <<window.I18N>>
+        +kk : map
+        +ru : map
+        +en : map
+    }
+    I18nModule --> Dictionary : reads
+    I18nModule ..> ContactModule : re-translates messages
+    ContactModule --> I18nModule : t()
+    ContactModule --> EmailModule : uses address

@@ -1,0 +1,25 @@
+%% US-02 / FR-09: switching language on any page
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser (page)
+    participant M as main.js
+    participant D as I18N dictionaries (kk.js, ru.js, en.js)
+    participant S as localStorage
+
+    V->>B: Opens education.html
+    B->>M: DOMContentLoaded → init()
+    M->>M: detectLang(): ?lang → saved → browser → "en"
+    M->>S: getItem("site-lang")
+    S-->>M: "ru" (or null / error → ignored)
+    M->>D: t(key) for every [data-i18n]
+    D-->>M: Russian strings (fallback: English)
+    M->>B: set text, <html lang="ru">, <title>, meta description
+    V->>B: Clicks "ҚАЗ"
+    B->>M: applyLang("kk", persist = true)
+    M->>D: t(key) for every [data-i18n]
+    M->>B: update text, lang, title, aria-pressed, internal links ?lang=kk
+    M->>S: setItem("site-lang", "kk")
+    M->>B: history.replaceState(?lang=kk)
+    V->>B: Clicks "Contact" in menu
+    B->>M: contact.html?lang=kk loads in Kazakh

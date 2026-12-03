@@ -1,0 +1,28 @@
+%% Component view of the static website
+flowchart LR
+    subgraph Dev["Developer machine / GitHub repository"]
+        BP["tools/build_pages.py<br/>(shared layout)"]
+        T["tests/run_tests.py<br/>(static + Playwright)"]
+    end
+    subgraph Host["InfinityFree hosting (htdocs, HTTPS)"]
+        HT[".htaccess<br/>HTTPS redirect, CSP, 404, UTF-8"]
+        P["7 HTML pages<br/>index, education, activities,<br/>skills, plans, contact, 404"]
+        CSS["assets/css/style.css"]
+        JS["assets/js/main.js"]
+        I18N["assets/js/i18n/<br/>kk.js · ru.js · en.js"]
+        IMG["assets/img/favicon.svg"]
+    end
+    subgraph Client["Visitor's browser"]
+        LS[("localStorage<br/>site-lang")]
+        MAIL["E-mail app (mailto)"]
+    end
+    BP -- generates --> P
+    T -- verifies --> P
+    HT --> P
+    P --> CSS
+    P --> JS
+    P --> I18N
+    P --> IMG
+    JS -- reads --> I18N
+    JS -- saves language --> LS
+    JS -- opens --> MAIL

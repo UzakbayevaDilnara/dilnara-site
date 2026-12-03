@@ -1,0 +1,19 @@
+%% US-05 / FR-07: contact form without a server
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant F as Contact form
+    participant M as main.js
+    participant E as Visitor's e-mail app
+
+    V->>F: Fills name, e-mail, message and presses "Prepare email"
+    F->>M: submit event (preventDefault)
+    M->>M: validate(values)
+    alt invalid input
+        M->>F: show translated errors, aria-invalid, focus first error
+    else valid input
+        M->>M: buildMailto(): encodeURIComponent(subject, body)
+        M->>F: success message + fallback link (DOM text nodes, no innerHTML)
+        M->>E: window.location = mailto:…
+        E-->>V: Pre-filled e-mail, visitor decides to send
+    end

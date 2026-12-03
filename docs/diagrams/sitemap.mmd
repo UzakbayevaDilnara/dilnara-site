@@ -1,0 +1,9 @@
+flowchart TD
+    H["Home<br/>index.html"] --> E["Education<br/>education.html"]
+    H --> A["Activities<br/>activities.html"]
+    H --> S["Skills & projects<br/>skills.html"]
+    H --> P["Future plans<br/>plans.html"]
+    H --> C["Contact & privacy<br/>contact.html"]
+    C --> PR["#privacy section"]
+    X["Any unknown URL"] -.-> N["404.html"]
+    N --> H

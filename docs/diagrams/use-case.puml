@@ -1,0 +1,27 @@
+@startuml use-case
+' Use-case diagram (PlantUML source, editable)
+left to right direction
+actor Visitor
+actor "Owner (Dilnara)" as Owner
+rectangle "Personal website" {
+  usecase "Read introduction" as UC1
+  usecase "View education & subjects" as UC2
+  usecase "View activities, skills, plans" as UC3
+  usecase "Switch language (kk/ru/en)" as UC4
+  usecase "Prepare e-mail via contact form" as UC5
+  usecase "Read privacy statement" as UC6
+  usecase "Update content dictionaries" as UC7
+  usecase "Build pages & run tests" as UC8
+  usecase "Deploy to InfinityFree" as UC9
+}
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+Visitor --> UC5
+Visitor --> UC6
+Owner --> UC7
+Owner --> UC8
+Owner --> UC9
+UC5 ..> UC4 : <<extend>> messages translated
+@enduml
