@@ -156,7 +156,7 @@ EDUCATION = f"""    <section class="container page-head reveal">
       <p class="lead" data-i18n="edu.lead">Where I study now, where I came from, and what I have learned along the way.</p>
     </section>
 
-    <section class="container section reveal" aria-label="Timeline">
+    <section class="container section reveal" aria-label="Education timeline" data-i18n-attr="aria-label:edu.timeline.label">
       <ol class="timeline">
         <li class="timeline-item">
           <h2 data-i18n="edu.kbtu.title">Kazakh-British Technical University (KBTU)</h2>
@@ -231,7 +231,7 @@ SKILLS = f"""    <section class="container page-head reveal">
         <article class="card card-accent">
           <h3 data-i18n="proj.site.title">This website</h3>
           <p class="meta" data-i18n="proj.site.meta">2026 · Software Engineering course, KBTU</p>
-          <p data-i18n="proj.site.text">A trilingual (Kazakh, Russian, English) responsive personal website built through a documented vibe-coding process: requirements, UML design, AI-assisted implementation, testing, code review and deployment on InfinityFree. No frameworks, no trackers, no cookies.</p>
+          <p data-i18n="proj.site.text">A trilingual (Kazakh, Russian, English) responsive personal website built through a documented vibe-coding process: requirements, UML design, AI-assisted implementation, testing, code review and deployment on InfinityFree. No frameworks and no trackers.</p>
         </article>
         <article class="card">
           <h3 data-i18n="proj.next.title">Coming next</h3>
@@ -245,7 +245,7 @@ PLANS = """    <section class="container page-head reveal">
       <p class="lead" data-i18n="plans.lead">My direction for the next few years.</p>
     </section>
 
-    <section class="container section reveal" aria-label="Roadmap">
+    <section class="container section reveal" aria-label="Roadmap" data-i18n-attr="aria-label:plans.roadmap.label">
       <ol class="timeline">
         <li class="timeline-item"><h2 data-i18n="plans.1.title">Finish my bachelor's degree</h2><p data-i18n="plans.1.text">Complete the Information Systems programme at KBTU with a strong focus on databases, statistics and data.</p></li>
         <li class="timeline-item"><h2 data-i18n="plans.2.title">Master's degree in South Korea</h2><p data-i18n="plans.2.text">Continue my studies with a master's programme in South Korea in a field connected to data analytics.</p></li>
@@ -267,12 +267,13 @@ CONTACT = """    <section class="container page-head reveal">
       <h1 data-i18n="contact.title">Contact</h1>
       <p class="lead" data-i18n="contact.lead">The best way to reach me is by email.</p>
       <p class="email-line"><span class="meta" data-i18n="contact.email.label">Email</span>
-        <a id="email-link" class="email" href="contact.html" data-user="dilnarauzakbayeva140" data-domain="gmail.com">dilnarauzakbayeva140 [at] gmail.com</a></p>
+        <span id="email-link" class="email" data-user="dilnarauzakbayeva140" data-domain="gmail.com">dilnarauzakbayeva140 [at] gmail.com</span></p>
     </section>
 
     <section class="container section reveal" aria-labelledby="form-title">
       <h2 id="form-title" data-i18n="contact.form.title">Write a message</h2>
       <p class="note" data-i18n="contact.form.note">This form does not send or store anything on a server. It checks your message and prepares an email in your own email app.</p>
+      <p class="note nojs-note" data-i18n="contact.nojs">The form needs JavaScript. Please write to the e-mail address above.</p>
       <form id="contact-form" class="form" novalidate>
         <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
         <div class="field">
@@ -297,10 +298,10 @@ CONTACT = """    <section class="container page-head reveal">
     <section id="privacy" class="container section reveal" aria-labelledby="privacy-title">
       <h2 id="privacy-title" data-i18n="privacy.title">Privacy statement</h2>
       <ul class="privacy">
-        <li data-i18n="privacy.1">This is a static personal website. It does not use cookies, analytics or trackers and does not collect personal data.</li>
+        <li data-i18n="privacy.1">This is a static personal website. Its own code sets no cookies and uses no analytics or trackers, and it does not collect personal data.</li>
         <li data-i18n="privacy.2">The only thing saved in your browser is your language choice (in local storage). You can clear it at any time in your browser settings.</li>
         <li data-i18n="privacy.3">The contact form works entirely in your browser: it only opens your own email app, nothing is sent to or stored on this server.</li>
-        <li data-i18n="privacy.4">The hosting provider (InfinityFree) may keep standard technical server logs, such as IP addresses, under its own privacy policy.</li>
+        <li data-i18n="privacy.4">The hosting provider (InfinityFree) runs a browser security check that may set a technical cookie (__test), and may keep standard server logs, such as IP addresses, under its own privacy policy.</li>
         <li data-i18n="privacy.5">I deliberately do not publish my phone number, home address, grades or personal documents.</li>
       </ul>
     </section>"""
