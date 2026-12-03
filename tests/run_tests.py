@@ -147,9 +147,6 @@ def static_tests():
             target = ref.split("#")[0].split("?")[0].lstrip("/")
             if target and not (PUBLIC / target).exists():
                 broken.append(f"{page}->{ref}")
-        for tag, a in p.attrs:
-            if a.get("id") == "x":
-                pass
     record("TC-03", "No broken internal links or missing assets", "NFR-02, DoD", not broken,
            "; ".join(broken) or "all internal references resolve")
 
@@ -169,6 +166,28 @@ def static_tests():
                 found.append(f"{f.relative_to(PUBLIC)}: {label}")
     record("TC-04", "No phone numbers, grades, placeholders or secrets in published files",
            "NFR-04, NFR-05", not found, "; ".join(found) or f"{len(files)} files scanned, clean")
+
+    # TC-20 no-JS fallback text equals en.js (added after agentic review R-05)
+    import html as htmllib
+    drift = []
+    for page in PAGES:
+        raw = (PUBLIC / page).read_text(encoding="utf-8")
+        for key, text in re.findall(r'data-i18n="([^"]+)"[^>]*>([^<]*)<', raw):
+            if key in d["en"] and htmllib.unescape(text).strip() != d["en"][key]:
+                drift.append(f"{page}:{key}")
+    record("TC-20", "No-JavaScript fallback text in HTML is identical to en.js", "NFR-07",
+           not drift, "; ".join(drift) or "all fallback strings match en.js")
+
+    # TC-21 every accessible name is localised (added after agentic review R-02)
+    unlocalised = []
+    for page in PAGES:
+        p, _ = parse(page)
+        for tag, a in p.attrs:
+            for attr in ("aria-label", "title", "alt"):
+                if attr in a and a.get("data-lang") is None and attr not in (a.get("data-i18n-attr") or ""):
+                    unlocalised.append(f"{page}:<{tag} {attr}='{a[attr]}'>")
+    record("TC-21", "Every aria-label/title/alt is translated (language buttons excepted by design)",
+           "FR-09, NFR-03", not unlocalised, "; ".join(unlocalised) or "all accessible names localised")
 
     # TC-14 colour contrast of the palette
     css = (PUBLIC / "assets/css/style.css").read_text()
@@ -316,6 +335,16 @@ def browser_tests(base):
         record("TC-17", "Graceful failure: site works when browser storage is blocked", "NFR-05",
                ok, f"lang after click={p2.get_attribute('html', 'lang')}, JS errors={errs2 or 'none'}")
         ctx2.close()
+
+        # TC-22 JavaScript disabled (added after agentic review R-08)
+        ctx3 = browser.new_context(java_script_enabled=False)
+        p7 = ctx3.new_page()
+        p7.goto(base + "contact.html")
+        ok = (not p7.is_visible("#contact-form") and p7.is_visible(".nojs-note")
+              and "[at]" in p7.inner_text("#email-link") and p7.is_visible("#site-nav"))
+        record("TC-22", "Without JavaScript: content and menu readable in English, form replaced by e-mail note",
+               "NFR-05, NFR-03", ok, f"form hidden={not p7.is_visible('#contact-form')}, note shown={p7.is_visible('.nojs-note')}")
+        ctx3.close()
 
         # TC-15 privacy / performance: no external requests, no cookies, page weight
         external.clear()
