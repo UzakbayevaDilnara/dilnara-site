@@ -137,8 +137,14 @@
     var link = document.getElementById('email-link');
     if (!link) return;
     var address = link.getAttribute('data-user') + '@' + link.getAttribute('data-domain');
-    link.setAttribute('href', 'mailto:' + address);
-    link.textContent = address;
+    var a = document.createElement('a');
+    a.id = link.id;
+    a.className = link.className;
+    a.setAttribute('data-user', link.getAttribute('data-user'));
+    a.setAttribute('data-domain', link.getAttribute('data-domain'));
+    a.href = 'mailto:' + address;
+    a.textContent = address;
+    link.parentNode.replaceChild(a, link);
   }
 
   /* ---------- contact form ---------- */

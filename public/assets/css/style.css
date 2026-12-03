@@ -199,7 +199,9 @@ main { flex: 1; outline: none; }
 .form-status a { color: inherit; font-weight: 600; }
 
 .email-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem; font-size: 1.15rem; }
-.email { font-weight: 600; word-break: break-all; }
+.email { font-weight: 600; word-break: break-all; color: var(--accent); }
+html:not(.js) #contact-form { display: none; }
+.js .nojs-note { display: none; }
 
 /* Footer */
 .site-footer { margin-top: 3rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
